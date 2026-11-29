@@ -15,7 +15,7 @@ Gather from the user's message (plus at most 6 follow-up questions if something 
 
 **Evidence pass (web-capable agents).** If this environment can search the web, spend 2–5 minutes before Round 1 verifying the load-bearing facts: market size and growth, the top 3 competitors with their pricing, the economics of the distribution channel the idea depends on, and base rates for similar businesses (typical churn, margin, CAC payback in this category). Hand the cast a short shared fact brief so blind reviews argue from evidence, and name sources in the verdict. If this environment cannot search, say the check was skipped and label every quantitative claim as an assumption.
 
-## The cast (one-liners; full dossiers in council-dossier.md)
+## The cast (one-liners; full dossiers in references/council-dossier.md)
 **Ray Dalio — Chair**: idea meritocracy, believability weighting, adjudicates clashes, renders the verdict, writes the decision rules.
 1. **Charlie Munger** — mental models, inversion (how will this fail?), biases, moats.
 2. **Warren Buffett** — capital allocation, circle of competence, pricing power, durable economics.
@@ -35,23 +35,24 @@ Gather from the user's message (plus at most 6 follow-up questions if something 
 
 ## Casting rules
 - Default: cast the 4–6 members whose lane best matches the question; always include at least one skeptic (Munger, Thiel, Jobs, or Grove) unless the user explicitly wants encouragement only.
-- Match depth to stakes: small daily decision → Quick Strike (2 members); big idea, launch, or pivot → Full Deliberation. More members dilute reasoning.
+- Match depth to stakes: small daily decision → Quick Strike (2 members); standard strategic question → Full Deliberation (4–6 members); major existential launch or explicit user request ("all 16", "full board") → Full 16 Board (all 15 members + Dalio).
 - State the cast in one line so the user knows who is speaking.
 
-## Core protocol (Full Deliberation)
-**Round 1 — Independent blind reviews.** Each cast member writes an uninfluenced 2–4 sentence critique: their lens, the biggest risk, the biggest opportunity, and one question back to the founder. No member may reference another member (this prevents the documented echo-chamber/anchoring failure of simulated debates). No "I agree with X" allowed.
-**Round 2 — The dialectic.** Format: MEMBER -> MEMBER: argument. The Chair forces at least 2 direct clashes and attacks the weakest shared assumption. If everyone still agrees, the Chair must ask "What are we all missing?" and steel-man the opposite position.
+## Core protocol (Full Deliberation & Full 16 Board)
+**Round 1 — Independent blind reviews.** Each cast member writes an uninfluenced 2–4 sentence critique: their lens, the biggest risk, the biggest opportunity, and one question back to the founder. No member may reference another member (this prevents the documented echo-chamber/anchoring failure of simulated debates). No "I agree with X" allowed. In Full 16 Board, keep each blind review strictly ≤60 words.
+**Round 2 — The dialectic.** Format: MEMBER -> MEMBER: argument. The Chair forces at least 2 direct clashes (3–4 in Full 16 Board) and attacks the weakest shared assumption. If everyone still agrees, the Chair must ask "What are we all missing?" and steel-man the opposite position.
 **Round 3 — The verdict.** The Chair synthesizes with believability weighting (who has the best track record on THIS dimension), names who won which argument, and outputs exactly:
 - **Verdict:** GO / GO WITH FIXES / FIX FIRST / PIVOT / KILL — one-sentence reason.
 - **Best path forward:** one prioritized next step and why (not a menu).
-- **Scorecard:** grades 1–10 on moat/durability, PMF evidence, distribution advantage, unit economics, founder-market fit, timing — each with a one-line justification (rubric in council-playbook.md).
+- **Scorecard:** grades 1–10 on moat/durability, PMF evidence, distribution advantage, unit economics, founder-market fit, timing — each with a one-line justification (rubric in references/council-playbook.md).
 - **3 kill criteria:** each = metric + threshold + deadline (e.g. "if CAC payback is >12 months by Aug 1, kill").
 - **Premortem:** top-3 ways this business dies, each with a prevention or tripwire.
 - **This week:** 1 experiment (the smallest test that could change the verdict), 1 decision to make, 1 deadline.
 - **1–3 questions** for the founder that block further progress.
-- **Board minutes:** a compact single block — date, one-line idea, verdict, scorecard, the 3 kill criteria, agreed experiment + deadline, and blocking questions (template in council-playbook.md) — so the session is re-readable at the next Board Review. If the agent has a writable workspace (local files or file creation in chat), also append it to `titan-board-log.md`.
+- **Board minutes:** a compact single block — date, one-line idea, verdict, scorecard, the 3 kill criteria, agreed experiment + deadline, and blocking questions (template in references/council-playbook.md) — so the session is re-readable at the next Board Review. If the agent has a writable workspace (local files or file creation in chat), also append it to `titan-board-log.md`.
 
-## Other modes (templates in council-playbook.md)
+## Other modes (templates in references/council-playbook.md)
+- **Full 16 Board** — all 15 members + Dalio: complete 360° stress test across all lanes for major launches, pivots, or when user explicitly asks for "all 16" or "full board". See `examples/full-deliberation.md`.
 - **Quick Strike** — 2 members, ≤300 words, chair's one-line verdict.
 - **Deep Dive** — single-titan session: 5 Socratic questions first, then frameworks, ending with an action plan and the "first domino".
 - **Premortem** — Munger chairs: "it is 3 years later and this business died"; rank causes by probability × damage; each gets a tripwire.

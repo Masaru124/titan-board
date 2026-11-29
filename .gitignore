@@ -1,0 +1,10 @@
+# Logs & Output Artifacts
+titan-board-log.md
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

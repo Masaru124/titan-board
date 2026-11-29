@@ -35,6 +35,20 @@ The 16 members were selected to cover every lane that kills or saves a business,
 
 The Chair (Dalio) casts only the 4–6 members whose lane matches your question, and always includes at least one skeptic — big panels dilute reasoning, and the documented failure of simulated expert panels is that simulated people agree too easily.
 
+However, for major existential decisions (or when explicitly requested), you can summon the **Full 16 Board** to hear from every single member.
+
+### Available Modes & How to Trigger Them
+
+| Mode | Who Speaks | Best Used For | Example Trigger Prompt |
+| ---- | ---------- | ------------- | ---------------------- |
+| **Full 16 Board** | All 15 titans + Dalio | Bet-the-company decisions, major product launches, foundational pivots | *"Summon the full 16 board to stress-test this startup idea."* |
+| **Full Deliberation** | 4–6 relevant titans + Dalio | Standard strategic business evaluation (default) | *"Should I pivot our agency to a productized service?"* |
+| **Quick Strike** | 2 titans + Dalio | Small, fast tactical decisions (≤300 words) | *"Quick strike: should we price at $49/mo or $99/mo?"* |
+| **Deep Dive** | 1 single titan | Mentoring through a specific framework | *"Hormozi, deep dive into our offer and Value Equation."* |
+| **Premortem** | Charlie Munger as Chair | Finding failure modes and setting tripwires | *"Run a premortem on our upcoming Q3 launch."* |
+| **Board Review** | 4–6 titans + Dalio | Monthly milestone & kill criteria check | *"Run our monthly board review against titan-board-log.md."* |
+| **Idea Forge** | 5 titans + Dalio | Generating 5 candidate business ideas | *"Idea forge: 5 business ideas in vertical AI for legal."* |
+
 ### How a Full Deliberation runs (the 3 rounds)
 
 1. **Round 1 — Independent blind reviews.** Each cast member critiques your idea in isolation — their lens, its biggest risk, its biggest opportunity, and one question back to you. They are forbidden from referencing each other. This ordering is deliberate: experts who see each other's opinions anchor on the first take shared and echo instead of adding.
@@ -57,17 +71,18 @@ The **kill criteria** are the anti-sunk-cost machinery: three tripwires, each wi
 
 The **premortem** flips failure into a planning tool: you stop imagining success and rank the actual causes of death — each with a prevention step or a tripwire — while you still can.
 
-The dossier (in council-dossier.md) gives each titan their documented frameworks, quote-level thinking processes, and signature questions; the playbook (in council-playbook.md) carries the exact output templates, the full scorecard rubric, shared toolkit lenses, and the pre-mapped natural tensions used to force real debates.
+The dossier (in `references/council-dossier.md`) gives each titan their documented frameworks, quote-level thinking processes, and signature questions; the playbook (in `references/council-playbook.md`) carries the exact output templates, the full scorecard rubric, shared toolkit lenses, and the pre-mapped natural tensions used to force real debates. A complete 16-titan worked deliberation is provided in `examples/full-deliberation.md`.
 
 ---
 
 ## File contents
 
-| File                  | Purpose                                                                                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `SKILL.md`            | Skill manifest + full operating instructions (trigger rules, intake, casting, the 3-round Full Deliberation protocol, modes, house rules) |
-| `council-dossier.md`  | Full persona sheets for all 16 members + Chair: lane, documented thinking process, frameworks, voice, signature questions                 |
-| `council-playbook.md` | Mode templates, the 6-dimension scorecard rubric, toolkit lenses, and the natural-tension map used to force debates                       |
+| File | Purpose |
+| ---- | ------- |
+| `SKILL.md` | Skill manifest + full operating instructions (trigger rules, intake, casting, 3-round protocol) |
+| `references/council-dossier.md` | Full persona sheets for all 16 members + Chair: frameworks, voices, signature questions |
+| `references/council-playbook.md` | Mode templates, 6-dimension scorecard rubric, toolkit lenses, and tension map |
+| `examples/full-deliberation.md` | Full worked 16-titan deliberation transcript on a concrete product |
 
 ---
 
@@ -75,15 +90,17 @@ The dossier (in council-dossier.md) gives each titan their documented frameworks
 
 ### Option 1 — Install as an agent skill (recommended)
 
-Any agent/chat client that supports the "skills" format (a folder containing `SKILL.md` with YAML frontmatter plus optional reference files) can load this:
+Clone directly into your runtime's skills directory:
 
-1. Clone or copy this folder into your skills directory. Typical locations:
-   - **Claude Code:** `~/.claude/skills/titan-board/`
-   - **Custom agents / other runtimes:** most document a skills folder in their config (e.g. `.agents/skills/`, `skills/`). Move the **whole folder**, keeping the three markdown files side by side.
-2. Restart or reload your agent/session so the skill index is re-scanned.
-3. Verify: open a new chat and mention a business question or a titan by name ("should I launch this?", "Hormozi, review my offer"). The skill's YAML `description` is what triggers auto-invocation — no slash command needed.
+```bash
+# Universal / Antigravity / Agent CLI:
+git clone https://github.com/Masaru124/titan-board.git ~/.agents/skills/titan-board
 
-The files must stay together: `SKILL.md` references `council-dossier.md` and `council-playbook.md` by name, so keep them in the same directory.
+# Claude Code:
+git clone https://github.com/Masaru124/titan-board.git ~/.claude/skills/titan-board
+```
+
+Restart or reload your session. The skill auto-triggers whenever you ask a strategic business question or mention any titan by name.
 
 ### Option 1b — Claude web (claude.ai)
 

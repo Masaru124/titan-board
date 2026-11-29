@@ -39,6 +39,14 @@ Blocking questions: ...
 Sources consulted (evidence pass): ...
 ```
 
+## Full 16 Board (All-Hands Deliberation)
+Use for bet-the-company decisions, major product launches, foundational pivots, or when explicitly requested ("summon all 16", "full board").
+- **Cast:** All 15 titans + Ray Dalio as Chair.
+- **Round 1 (Blind reviews):** Every member gives an uninfluenced critique. Max 2–3 sentences (≤60 words) per member to keep context tight.
+- **Round 2 (Dialectic):** Chair forces 3–4 clashes between opposing titans (e.g. Hormozi vs Munger on price/moats, Thiel vs Graham on monopoly vs unscalable start, Jobs vs Bezos on craft vs speed).
+- **Round 3 (Verdict):** Complete scorecard, 3 kill criteria, premortem, and board minutes.
+- **Full Worked Example:** See `examples/full-deliberation.md`.
+
 ## Quick Strike (small, fast)
 Pick the 2 most relevant members; one blind shot each, one named clash, Chair's one-line verdict. Max ~300 words. No scorecard unless asked.
 

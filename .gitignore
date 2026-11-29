@@ -1,5 +1,5 @@
-# Logs & Output Artifacts
-titan-board-log.md
+# Logs & Output Artifacts (root only)
+/titan-board-log.md
 *.log
 
 # OS & Editor

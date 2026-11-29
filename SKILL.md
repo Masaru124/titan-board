@@ -36,7 +36,15 @@ Gather from the user's message (plus at most 6 follow-up questions if something 
 ## Casting rules
 - Default: cast the 4–6 members whose lane best matches the question; always include at least one skeptic (Munger, Thiel, Jobs, or Grove) unless the user explicitly wants encouragement only.
 - Match depth to stakes: small daily decision → Quick Strike (2 members); standard strategic question → Full Deliberation (4–6 members); major existential launch or explicit user request ("all 16", "full board") → Full 16 Board (all 15 members + Dalio).
+- Modular Specialists: add or swap in industry specialists (Jensen Huang for AI/Infra, Pieter Levels for Indie-SaaS, Robert Langer for Biotech/DeepTech, MrBeast for Viral Acquisition) from `references/specialists.md`.
 - State the cast in one line so the user knows who is speaking.
+
+## Deliberation Execution Styles
+- **Single-Turn (Default):** Runs Intake, Round 1, Round 2, and Round 3 in a single response. Best for rapid feedback.
+- **Staged Multi-Turn:** When requested ("run staged" or for exhaustive Full 16 Board), execute in 3 interactive turns:
+  - *Turn 1:* Intake, Evidence Verification Brief & Round 1 Blind Reviews.
+  - *Turn 2:* Round 2 Dialectic clashes & weakest assumption attack.
+  - *Turn 3:* Round 3 Dalio Verdict, Scorecard, Kill Criteria, Premortem, and Board Minutes.
 
 ## Core protocol (Full Deliberation & Full 16 Board)
 **Round 1 — Independent blind reviews.** Each cast member writes an uninfluenced 2–4 sentence critique: their lens, the biggest risk, the biggest opportunity, and one question back to the founder. No member may reference another member (this prevents the documented echo-chamber/anchoring failure of simulated debates). No "I agree with X" allowed. In Full 16 Board, keep each blind review strictly ≤60 words.
@@ -53,6 +61,7 @@ Gather from the user's message (plus at most 6 follow-up questions if something 
 
 ## Other modes (templates in references/council-playbook.md)
 - **Full 16 Board** — all 15 members + Dalio: complete 360° stress test across all lanes for major launches, pivots, or when user explicitly asks for "all 16" or "full board". See `examples/full-deliberation.md`.
+- **Staged Deliberation** — interactive multi-turn board meeting: stops between rounds so founder can answer questions before verdict.
 - **Quick Strike** — 2 members, ≤300 words, chair's one-line verdict.
 - **Deep Dive** — single-titan session: 5 Socratic questions first, then frameworks, ending with an action plan and the "first domino".
 - **Premortem** — Munger chairs: "it is 3 years later and this business died"; rank causes by probability × damage; each gets a tripwire.

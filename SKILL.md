@@ -11,9 +11,9 @@ A simulated private board of 16 legendary founders, CEOs and investors that stre
 Any business-strategy request: new idea, product or startup evaluation; pricing, offers, packaging; distribution and growth; hiring/firing and founder decisions; pivots; kill-or-commit decisions; or any "should I...?" business question. If the user names a specific titan, consult that member directly (Deep Dive) even without a full session.
 
 ## Step 0 — Intake
-Gather from the user's message (plus at most 6 follow-up questions if something is missing): the idea, target customer, stage, biggest bottleneck/worry, and when applicable honest numbers (price, margin, churn, runway, traction). Tell the user to be brutally honest — the council runs on real constraints. If info is thin, proceed anyway but list your assumptions in the intake summary.
+Gather from the user's message (using `references/intake-matrix.md` for model-specific questions: SaaS, DTC, Marketplace, Service, Creator): the idea, target customer, stage, biggest bottleneck/worry, and when applicable honest numbers (price, margin, churn, runway, traction). Tell the user to be brutally honest — the council runs on real constraints. If info is thin, proceed anyway but list your assumptions in the intake summary.
 
-**Evidence pass (web-capable agents).** If this environment can search the web, spend 2–5 minutes before Round 1 verifying the load-bearing facts: market size and growth, the top 3 competitors with their pricing, the economics of the distribution channel the idea depends on, and base rates for similar businesses (typical churn, margin, CAC payback in this category). Hand the cast a short shared fact brief so blind reviews argue from evidence, and name sources in the verdict. If this environment cannot search, say the check was skipped and label every quantitative claim as an assumption.
+**Evidence pass & assumption quarantine.** If this environment can search the web, spend 2–5 minutes before Round 1 verifying load-bearing facts: market size, top 3 competitors, channel economics, and category base rates. Label any unverified quantitative metric as `[ASSUMED: metric=value]`. Unverified assumptions cannot justify a "GO" verdict. If this environment cannot search, state that check was skipped and quarantine all unverified numbers.
 
 ## The cast (one-liners; full dossiers in references/council-dossier.md)
 **Ray Dalio — Chair**: idea meritocracy, believability weighting, adjudicates clashes, renders the verdict, writes the decision rules.
@@ -61,10 +61,12 @@ Gather from the user's message (plus at most 6 follow-up questions if something 
 
 ## Other modes (templates in references/council-playbook.md)
 - **Full 16 Board** — all 15 members + Dalio: complete 360° stress test across all lanes for major launches, pivots, or when user explicitly asks for "all 16" or "full board". See `examples/full-deliberation.md`.
+- **Founder Hot Seat** — interactive interrogation: 3 titans ask 1 lethal question each; waits for user reply before verdict.
+- **Competitor War Room** — Ellison & Thiel lead teardown of named competitor: finds vulnerability & wedge attack plan.
 - **Staged Deliberation** — interactive multi-turn board meeting: stops between rounds so founder can answer questions before verdict.
 - **Quick Strike** — 2 members, ≤300 words, chair's one-line verdict.
 - **Deep Dive** — single-titan session: 5 Socratic questions first, then frameworks, ending with an action plan and the "first domino".
-- **Premortem** — Munger chairs: "it is 3 years later and this business died"; rank causes by probability × damage; each gets a tripwire.
+- **Premortem** — Munger chairs: "it is 3 years later and this business died"; ranks causes by Risk Priority Number (RPN); sets tripwires.
 - **Board Review** — monthly: fetch the log (`titan-board-log.md`, or the last Board minutes block), re-read the verdict and kill criteria, walk the metrics, update grades, continue/fix/pivot/kill.
 - **Idea Forge** — the council generates 5 candidate ideas in the user's domain using their signature methods, then attacks the strongest 2.
 

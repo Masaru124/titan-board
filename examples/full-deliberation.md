@@ -141,8 +141,43 @@
 - **Go-To-Market Execution:** Paul Graham and Jeff Bezos win. Start with 20 hands-on parent tests; then let Amazon reviews drive organic growth.
 
 ### Final Council Verdict
-**GO WITH FIXES (Unanimous 16–0).**  
-Plain coloring books are permanently rejected as a commodity trap. Story coloring books are approved under strict execution parameters.
+- **Verdict:** GO WITH FIXES — Literacy positioning is sound and margins are healthy, but generic commodity line must be permanently killed.
+- **Best Path Forward:** Print 25 physical author proofs locally. Test bedtime pacing with 5 target families before listing on Amazon KDP.
+
+### Scorecard
+| Dimension | Score (1–10) | Justification |
+| --------- | ------------ | ------------- |
+| Moat / Durability | 4/10 | Dependent on Amazon platform; moat comes only from proprietary character IP |
+| PMF Evidence | 5/10 | Strong bedtime literacy pain point, but proof requires watching real kids read |
+| Distribution Advantage | 4/10 | Early launch relies on cold Amazon search; needs organic review flywheel |
+| Unit Economics | 7/10 | $11.99 retail yields $5.76 net profit (48% margin) after KDP print costs |
+| Founder-Market Fit | 8/10 | Founder has writing & digital production skills, low overhead |
+| Timing | 7/10 | Post-screen fatigue creates high demand for tactile screen-free bedtime rituals |
+
+### 3 Kill Criteria
+1. **CAC Payback:** If blended customer acquisition cost exceeds $6.00 after first 30 days of ads -> KILL.
+2. **Review Velocity:** If fewer than 15 organic 5-star parent reviews materialize across first 100 sales -> PIVOT.
+3. **Pacing Failure:** If more than 3 of 5 pilot test kids abandon coloring before reading finishes -> FIX PRODUCT BEFORE LAUNCH.
+
+### Premortem (Top 3 Failure Modes)
+1. **Ink Bleed Destroys Trust (RPN: 48):** P: 4 | I: 4 | D: 3. Amazon paper bleeds markers through to the next story page. *Prevention:* Single-sided printing with dark patterned backings.
+2. **AI Clone Flood (RPN: 36):** P: 4 | I: 3 | D: 3. Cheap generative clones dilute Amazon keyword search. *Prevention:* Trademark series name; build direct email list via front-matter QR bonus.
+3. **Wrong Age Calibration (RPN: 30):** P: 3 | I: 5 | D: 2. Text is too hard for 5-year-olds or art is too simple for 8-year-olds. *Prevention:* Pilot test with target age bracket before volume printing.
+
+### This Week
+- **1 Experiment:** Print 25 physical proofs and run 5 bedtime read-and-color tests with parents.
+- **1 Decision:** Kill the $5.99 plain coloring book line permanently.
+- **1 Deadline:** Complete physical proof tests by Friday 5:00 PM.
+
+### Board Minutes Block
+```markdown
+[2026-11-29] Idea: Children's Story Coloring Book ($11.99) | Stage: Pre-Launch
+Verdict: GO WITH FIXES — Storybook positioning approved; commodity line killed.
+Scorecard: moat 4 | PMF 5 | distribution 4 | unit econ 7 | founder-fit 8 | timing 7
+Kill criteria: 1) CAC > $6.00 after 30d  2) <15 reviews per 100 sales  3) >50% pacing test failures
+Experiment: 5 bedtime user tests with local families | Deadline: 2026-12-05
+Blocking questions: Can standard KDP 55lb paper handle children's felt markers without bleed-through?
+```
 
 ### Final Operational Checklist
 1. **Age Targeting:** Label specifically for early readers aged 6–8 (independent read & color) or ages 4–5 (bedtime read-together).

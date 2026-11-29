@@ -18,10 +18,13 @@ REQUIRED_FILES = [
     "references/council-dossier.md",
     "references/council-playbook.md",
     "references/specialists.md",
+    "references/intake-matrix.md",
     "examples/full-deliberation.md",
     "templates/titan-board-log.md",
+    "evals/eval_scenarios.json",
     "scripts/scorecard.py",
     "scripts/export_minutes.py",
+    "scripts/run_evals.py",
 ]
 
 

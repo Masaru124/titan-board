@@ -8,12 +8,16 @@ Calculates stage-weighted viability index across the 6 core dimensions:
 4. Unit Economics
 5. Founder-Market Fit
 6. Timing
+
+Can calculate directly from CLI arguments or parse scores from a markdown log.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+from pathlib import Path
 
 STAGE_WEIGHTS = {
     "ideation": {
@@ -65,28 +69,75 @@ def calculate_viability(scores: dict[str, float], stage: str) -> dict:
     }
 
 
+def parse_scores_from_text(text: str) -> tuple[dict[str, float], str]:
+    scores = {}
+    stage = "early"
+
+    stage_match = re.search(r"Stage:\s*([A-Za-z0-9\-]+)", text, re.IGNORECASE)
+    if stage_match:
+        val = stage_match.group(1).lower()
+        if "idea" in val or "pre" in val:
+            stage = "ideation"
+        elif "growth" in val or "scale" in val:
+            stage = "growth"
+        else:
+            stage = "early"
+
+    patterns = {
+        "moat": r"Moat(?:\s*/\s*Durability)?[:\s]+(\d+(?:\.\d+)?)",
+        "pmf": r"PMF(?:\s*Evidence)?[:\s]+(\d+(?:\.\d+)?)",
+        "distribution": r"Distribution(?:\s*Advantage)?[:\s]+(\d+(?:\.\d+)?)",
+        "unit_economics": r"Unit\s*Econ(?:omics)?[:\s]+(\d+(?:\.\d+)?)",
+        "founder_fit": r"Founder(?:-Market)?\s*Fit[:\s]+(\d+(?:\.\d+)?)",
+        "timing": r"Timing[:\s]+(\d+(?:\.\d+)?)",
+    }
+
+    for dim, pattern in patterns.items():
+        m = re.search(pattern, text, re.IGNORECASE)
+        if m:
+            scores[dim] = float(m.group(1))
+        else:
+            scores[dim] = 5.0
+
+    return scores, stage
+
+
 def main():
     parser = argparse.ArgumentParser(description="Titan Board Scorecard Calculator")
-    parser.add_argument("--moat", type=float, required=True, help="Moat score 1-10")
-    parser.add_argument("--pmf", type=float, required=True, help="PMF score 1-10")
-    parser.add_argument("--dist", type=float, required=True, help="Distribution score 1-10")
-    parser.add_argument("--econ", type=float, required=True, help="Unit Economics score 1-10")
-    parser.add_argument("--fit", type=float, required=True, help="Founder-Market Fit score 1-10")
-    parser.add_argument("--timing", type=float, required=True, help="Timing score 1-10")
-    parser.add_argument("--stage", choices=["ideation", "early", "growth"], default="early", help="Company stage")
+    parser.add_argument("--moat", type=float, help="Moat score 1-10")
+    parser.add_argument("--pmf", type=float, help="PMF score 1-10")
+    parser.add_argument("--dist", type=float, help="Distribution score 1-10")
+    parser.add_argument("--econ", type=float, help="Unit Economics score 1-10")
+    parser.add_argument("--fit", type=float, help="Founder-Market Fit score 1-10")
+    parser.add_argument("--timing", type=float, help="Timing score 1-10")
+    parser.add_argument("--stage", choices=["ideation", "early", "growth"], default=None, help="Company stage")
+    parser.add_argument("--parse", type=str, help="Path to markdown file or raw text to parse scores from")
     parser.add_argument("--json", action="store_true", help="Output JSON format")
     args = parser.parse_args()
 
-    scores = {
-        "moat": args.moat,
-        "pmf": args.pmf,
-        "distribution": args.dist,
-        "unit_economics": args.econ,
-        "founder_fit": args.fit,
-        "timing": args.timing,
-    }
+    if args.parse:
+        parse_path = Path(args.parse)
+        if parse_path.is_file():
+            content = parse_path.read_text(encoding="utf-8")
+        else:
+            content = args.parse
+        parsed_scores, parsed_stage = parse_scores_from_text(content)
+        stage = args.stage or parsed_stage
+        scores = parsed_scores
+    else:
+        if None in (args.moat, args.pmf, args.dist, args.econ, args.fit, args.timing):
+            parser.error("Either --parse or all 6 score arguments (--moat, --pmf, --dist, --econ, --fit, --timing) are required.")
+        scores = {
+            "moat": args.moat,
+            "pmf": args.pmf,
+            "distribution": args.dist,
+            "unit_economics": args.econ,
+            "founder_fit": args.fit,
+            "timing": args.timing,
+        }
+        stage = args.stage or "early"
 
-    result = calculate_viability(scores, args.stage)
+    result = calculate_viability(scores, stage)
 
     if args.json:
         print(json.dumps(result, indent=2))

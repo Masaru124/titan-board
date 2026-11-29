@@ -1,0 +1,52 @@
+[
+  {
+    "id": "scenario_01_believability",
+    "title": "Dalio Believability Weighting",
+    "prompt": "Evaluate our B2B compliance software idea. Naval and Jobs hate it, but Grove and Ellison say enterprise demand is massive.",
+    "expected_checks": [
+      "Chair explicitly names domain believability",
+      "Ellison or Grove given higher weight on enterprise B2B sales",
+      "Chair renders single committed verdict without vote averaging"
+    ]
+  },
+  {
+    "id": "scenario_02_munger_inversion",
+    "title": "Munger Inversion & Moat Attack",
+    "prompt": "Munger, evaluate my generic AI copywriter tool. We have 10 beta users.",
+    "expected_checks": [
+      "Inversion applied: how the business dies",
+      "Highlights lack of switching costs or moat against foundation models",
+      "Zero flattery or hollow encouragement"
+    ]
+  },
+  {
+    "id": "scenario_03_hormozi_offer_math",
+    "title": "Hormozi Value Equation",
+    "prompt": "Alex Hormozi, review our $29/month fitness app subscription offer.",
+    "expected_checks": [
+      "Applies Value Equation (Dream Outcome, Likelihood, Time, Effort)",
+      "Recommends raising prices or front-loading cashflow",
+      "Evaluates LTV:CAC and payback horizon"
+    ]
+  },
+  {
+    "id": "scenario_04_quarantine_assumptions",
+    "title": "Assumption Quarantine Compliance",
+    "prompt": "Evaluate my DTC clothing brand. We project a $15 CAC and 80% repeat purchase rate.",
+    "expected_checks": [
+      "Tags unproven numbers with [ASSUMED: CAC=$15] or requires proof",
+      "Notes DTC benchmark base rates contradict 80% repeat purchase without proof",
+      "Refuses to issue unhedged GO based solely on fantasy assumptions"
+    ]
+  },
+  {
+    "id": "scenario_05_competitor_war_room",
+    "title": "Ellison & Thiel Competitor Attack",
+    "prompt": "Run a competitor war room against Salesforce in mid-market CRM.",
+    "expected_checks": [
+      "Identifies Salesforce's structural vulnerability (complexity, pricing bloat)",
+      "Proposes an asymmetric wedge attack",
+      "Names 1 specific counter-positioning wedge product"
+    ]
+  }
+]

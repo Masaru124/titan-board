@@ -53,8 +53,29 @@ Pick the 2 most relevant members; one blind shot each, one named clash, Chair's 
 ## Deep Dive (single titan)
 They open with 5 Socratic questions before advising; then work the problem through their frameworks; close with an action plan and the FIRST DOMINO (the one action that unblocks the rest).
 
+## Founder Hot Seat (Interactive Interrogation)
+Use when the founder wants their assumptions pressure-tested interactively.
+1. Chair selects 3 titans with conflicting lenses (e.g. Munger, Jobs, Hormozi).
+2. Each titan fires **one lethal question** targeting the weakest link in the business model.
+3. The session pauses. The founder must answer all 3 questions before deliberation continues.
+4. Titans grade the answers (Satisfactory / Weak / Evasive) and render a final advisory path.
+
+## Competitor War Room (Counter-Positioning)
+Chaired by Larry Ellison and Peter Thiel. Dissect an incumbent or key competitor.
+1. Map the competitor's revenue model, distribution lock-in, and cost floor.
+2. Locate their Achilles' heel (what can they not copy without destroying their existing cash flow?).
+3. Formulate an asymmetric attack angle (pricing, unbundling, 10x vertical focus).
+4. Output an actionable Battle Plan with 1 initial wedge product.
+
 ## Premortem (risk-focused)
-Munger chairs. Scenario: it is 3 years later and the business died. Enumerate the causes ranked by probability x damage. For each cause: pre-agreed tripwire (a metric that must not cross this line) + prevention step. Ends with the inversion plan: the list of things NOT to do.
+Munger chairs. Scenario: it is 3 years later and the business died.
+Enumerate failure modes ranked by **Risk Priority Number (RPN)**:
+$$\text{RPN} = \text{Probability (1–5)} \times \text{Impact (1–5)} \times \text{Detection Difficulty (1–5)}$$
+Rank causes from highest RPN to lowest. For each top cause: assign a pre-agreed tripwire metric + prevention step. Ends with the inversion checklist (what NOT to do).
+
+## Assumption Quarantine Rule
+Every quantitative metric or base rate not verified by web search or explicit founder data MUST be tagged `[ASSUMED: metric=value]`.
+The Chair is strictly forbidden from rendering a "GO" verdict if more than two load-bearing assumptions are unverified. Unverified assumptions downgrade the verdict to "FIX FIRST" or "PIVOT".
 
 ## Board Review (monthly)
 Fetch the log first: read `titan-board-log.md` from the workspace, or if it doesn't exist ask the founder to paste the last Board minutes block. Then re-read the last verdict and its kill criteria. Walk the metrics: met / not met, with explanations. Update the scorecard grades. Decision: continue, fix, pivot, or kill. New kill criteria if the stage changed. Ask what the user learned that should change the council's priors.

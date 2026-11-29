@@ -83,23 +83,32 @@ The dossier (in `references/council-dossier.md`) gives each titan their document
 | `references/council-dossier.md` | Full persona sheets for all 16 members + Chair: frameworks, voices, signature questions |
 | `references/council-playbook.md` | Mode templates, 6-dimension scorecard rubric, toolkit lenses, signature formulas, and tension map |
 | `references/specialists.md` | 4 modular guest chairs: Jensen Huang (AI), Pieter Levels (Indie), Bob Langer (Biotech), MrBeast (Viral) |
+| `references/intake-matrix.md` | Structured 5-question intake sheets for SaaS, DTC, Marketplaces, Services, and Creator businesses |
 | `examples/full-deliberation.md` | Full worked 16-titan deliberation transcript on a concrete product |
 | `templates/titan-board-log.md` | Template ledger for tracking historical board sessions, kill criteria, and monthly reviews |
-| `scripts/scorecard.py` | CLI tool to calculate stage-weighted viability score (Ideation / Early / Growth) |
+| `evals/eval_scenarios.json` | Automated benchmark pressure-test scenarios for testing model compliance |
+| `scripts/scorecard.py` | CLI tool to calculate stage-weighted viability score (supports manual flags or `--parse`) |
 | `scripts/export_minutes.py` | Parser to extract past board minutes from markdown into structured JSON or reports |
+| `scripts/run_evals.py` | Automated evaluator asserting transcripts follow required board deliverables |
 | `scripts/verify_skill.py` | Healthcheck script verifying skill manifest, references, and templates |
 
 ---
 
 ## Developer Tools
 
-Run the built-in scorecard calculator to compute stage-weighted viability:
+Run the built-in tooling for verification, scoring, and evaluations:
 
 ```bash
-# Calculate viability for an early-stage startup
+# Calculate viability manually
 python scripts/scorecard.py --moat 4 --pmf 7 --dist 5 --econ 8 --fit 9 --timing 6 --stage early
 
-# Check skill integrity
+# Parse viability directly from a markdown log or minutes block
+python scripts/scorecard.py --parse templates/titan-board-log.md
+
+# Evaluate a deliberation transcript against required board deliverables
+python scripts/run_evals.py --file examples/full-deliberation.md
+
+# Check complete skill integrity
 python scripts/verify_skill.py
 ```
 
